@@ -1,28 +1,79 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import "dotenv/config";
 
-import { connectDatabase } from "./src/config/db.js";
+import { initDatabase } from "./src/config/db.js";
 import apiRouter from "./src/routes/index.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
 
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", process.env.CORS_ORIGIN || "*");
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+  );
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+  return next();
+});
+
 app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.json({
+    service: "ParkZone API",
+    status: "running",
+    health: "/api/health",
+  });
+});
+
 app.use("/api", apiRouter);
 
-const startServer = async () => {
-  try {
-    await connectDatabase();
+app.use((req, res) => {
+  res.status(404).json({
+    message: "İstek yapılan uç nokta bulunamadı.",
+  });
+});
 
-    app.listen(port, () => {
+app.use((error, req, res, next) => {
+  if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
+    return res.status(400).json({
+      message: "Geçersiz JSON gövdesi.",
+    });
+  }
+
+  console.error("Unhandled API error:", error);
+  return res.status(500).json({
+    message: "Sunucu hatası oluştu.",
+  });
+});
+
+export const startServer = async () => {
+  try {
+    await initDatabase();
+
+    return app.listen(port, () => {
       console.log(`ParkZone API listening on port ${port}`);
     });
   } catch (error) {
     console.error("Unable to connect to PostgreSQL:", error);
     process.exitCode = 1;
+    return null;
   }
 };
 
-startServer();
+const isDirectExecution =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectExecution) {
+  startServer();
+}
 
 export default app;

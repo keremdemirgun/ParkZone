@@ -1,10 +1,22 @@
 import { Router } from "express";
-
+import { query } from "../config/db.js";
 import authRoutes from "./auth/authRoutes.js";
 import notificationRoutes from "./notifications/notificationRoutes.js";
 import vehicleRoutes from "./vehicles/vehicleRoutes.js";
 
 const router = Router();
+
+router.get("/health", async (req, res, next) => {
+  try {
+    await query("SELECT 1");
+    return res.json({
+      status: "ok",
+      database: "connected",
+    });
+  } catch (error) {
+    return next(error);
+  }
+});
 
 router.use("/auth", authRoutes);
 router.use("/vehicles", vehicleRoutes);

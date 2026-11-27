@@ -1,12 +1,75 @@
-### get /
-GET http://localhost:3000
+@baseUrl = http://localhost:3000/api
+@token = your_jwt_token_here
 
+### Health Check
+GET {{baseUrl}}/health
 
-### post /
-POST http://localhost:3000/api/auth/login
+### Register User (with optional plate)
+POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-    "username": "kerem",
-    "password": "1234"
+  "username": "kerem_parkzone",
+  "email": "kerem@example.com",
+  "password": "Password123!",
+  "firstName": "Kerem",
+  "lastName": "Demirgun",
+  "plate": "34ABC123",
+  "vehicleLabel": "Gri Sedan"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "kerem_parkzone",
+  "password": "Password123!"
+}
+
+### Get Current User Profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### Add Vehicle
+POST {{baseUrl}}/vehicles/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "plate": "06XYZ99",
+  "label": "Siyah Hatchback"
+}
+
+### Get My Vehicles
+GET {{baseUrl}}/vehicles/my-vehicles
+Authorization: Bearer {{token}}
+
+### Check Plate Registration (Privacy-Safe)
+GET {{baseUrl}}/vehicles/check/34ABC123
+Authorization: Bearer {{token}}
+
+### Send Anonymous Notification
+POST {{baseUrl}}/notifications/send
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "plate": "34ABC123",
+  "type": "BLOCKING",
+  "locationNote": "A Blok otopark cikisi",
+  "message": "Araciniz cikisimi engelliyor, musait oldugunuzda cekebilir misiniz?"
+}
+
+### Get Notification History (all | sent | received)
+GET {{baseUrl}}/notifications/history?direction=all
+Authorization: Bearer {{token}}
+
+### Acknowledge Received Notification
+PATCH {{baseUrl}}/notifications/NOTIFICATION_UUID/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "ACKNOWLEDGED"
 }
