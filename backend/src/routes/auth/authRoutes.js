@@ -22,7 +22,17 @@ router.post("/login", (req, res) => {
     });
   }
 
-  // res.json({ message: "Stub route" });
+  else if (username === "kerem" && password === "1234") {
+
+    return res.status(200).json({
+      message: "Giriş başarılı!",
+      token: jwt.sign({ username }, "secret", { expiresIn: "1h" })
+    });
+
+  }
+
+
+
 });
 
 export default router;

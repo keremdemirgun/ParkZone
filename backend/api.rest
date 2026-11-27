@@ -3,4 +3,10 @@ GET http://localhost:3000
 
 
 ### post /
-POST http://localhost:3000/auth/login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "kerem",
+    "password": "1234"
+}
