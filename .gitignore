@@ -2,7 +2,6 @@ backend/node_modules/
 backend/.env
 backend/config/serviceAccountKey.json
 backend/dist/
-backend/docker-compose.yml
 
 
 oldfrontend
