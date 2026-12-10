@@ -1,8 +1,6 @@
 # ParkZone
 
-Hatalı park durumlarında sürücülerin kişisel bilgilerini ifşa etmeden, plaka üzerinden anonim olarak iletişim kurmasını sağlayan Node.js (Express 5) ve PostgreSQL tabanlı REST API projesi.
-
-> **Not:** `mobile/` dizini mobil ekip tarafından geliştirilmek üzere boş bırakılmıştır.
+Hatalı park durumlarında sürücülerin kişisel bilgilerini ifşa etmeden, plaka üzerinden anonim olarak iletişim kurmasını sağlayan **Flutter** mobil uygulama ve **Node.js (Express 5) + PostgreSQL** tabanlı tam kapsamlı proje.
 
 ---
 
@@ -31,6 +29,11 @@ Hatalı park durumlarında sürücülerin kişisel bilgilerini ifşa etmeden, pl
 - **Transaction Desteği:** Kayıt sırasında opsiyonel olarak ilk araç plakası da girilirse kullanıcı ve araç kaydı tek veritabanı transaction'ı içinde oluşturulur.
 - **Anti-Spam Koruması:** Kullanıcı kendi aracına bildirim gönderemez ve aynı araca 2 dakika içinde art arda bildirim atamaz (`429 Too Many Requests`).
 - **Otomatik Şema Kurulumu:** Sunucu başlarken PostgreSQL bağlantısını doğrular ve `users`, `vehicles`, `notifications` tablolarını otomatik oluşturur.
+- **Flutter Mobil Uygulama (`mobile/`):**
+  - Kayıt, giriş, şifre sıfırlama ve yasal bilgilendirme ekranları
+  - Araç ekleme/listeleme/silme ve plaka üzerinden sürücüye anonim ulaşma akışı
+  - Gelen/giden bildirim geçmişi ve "Gördüm / Onayla" (`ACKNOWLEDGED`) durumu
+  - `flutter_map`, `geolocator` ve `geocoding` ile park edilen konumu kaydetme ve haritada görüntüleme
 
 ---
 
@@ -40,8 +43,16 @@ Hatalı park durumlarında sürücülerin kişisel bilgilerini ifşa etmeden, pl
 ParkZone/
 ├── docker-compose.yml                  # PostgreSQL 16 Docker servisi
 ├── README.md
-├── mobile/
-│   └── flutter.dart                    # Mobil uygulama (frontend ekibi için boş)
+├── mobile/                             # Flutter mobil uygulaması
+│   ├── pubspec.yaml
+│   ├── lib/
+│   │   ├── main.dart
+│   │   ├── core/                       # Tema, yardımcı fonksiyonlar ve ortak bileşenler
+│   │   ├── models/                     # User, Vehicle, NotificationItem, ParkedSpot
+│   │   ├── screens/                    # Auth, Home, Vehicles, Notifications, Parking, Settings
+│   │   ├── services/                   # ApiClient, ApiConfig, AuthApi, VehicleApi, NotificationApi, StorageService
+│   │   └── state/                      # AppState yönetimi
+│   └── test/                           # Flutter birim ve widget testleri
 └── backend/
     ├── .env                            # Yerel ortam değişkenleri (gitignored)
     ├── .env.example                    # Örnek ortam değişkenleri şablonu
@@ -105,6 +116,17 @@ npm start
 ```
 
 Sunucu varsayılan olarak `http://localhost:3000` adresinde dinler.
+
+### 3. Mobil Uygulama (Flutter)
+
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
+
+- Android emülatörde varsayılan API adresi otomatik olarak `http://10.0.2.2:3000`, diğer platformlarda `http://localhost:3000` olarak ayarlanır (`lib/services/api_config.dart`).
+- Farklı bir sunucu adresi kullanmak için `--dart-define=API_BASE_URL=http://<SUNUCU_IP>:3000` parametresiyle çalıştırabilirsiniz.
 
 ---
 
@@ -597,11 +619,20 @@ Tüm hata yanıtları JSON formatında `{ "message": "..." }` döner.
 
 ## Testler
 
+### Backend
 `backend/` dizini içinde hem doğrulama birim testleri hem de gerçek PostgreSQL veritabanına karşı çalışan tam entegrasyon testleri bulunur:
 
 ```bash
 cd backend
 npm test
+```
+
+### Mobil (Flutter)
+`mobile/` dizini içinde birim, durum yönetimi ve widget testleri (`api_client_and_state_test.dart`, `validators_test.dart`, `widget_test.dart`) bulunur:
+
+```bash
+cd mobile
+flutter test
 ```
 
 Ayrıca manuel API denemeleri için [backend/api.rest](backend/api.rest) dosyasını VS Code REST Client eklentisiyle kullanabilirsiniz.
