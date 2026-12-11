@@ -82,21 +82,25 @@ ParkZone/
 
 ## Kurulum ve Çalıştırma
 
-### 1. PostgreSQL (Docker) Başlatma
+### 1. Docker ile Başlatma (PostgreSQL + Backend + HTTPS Domain)
 
-Proje kök dizininde:
+`backend/` dizininde:
 
+**Yerel geliştirme (PostgreSQL + Backend):**
 ```bash
-docker compose up -d
+cd backend
+docker compose up --build -d
 ```
 
-Varsayılan Docker ayarları (`docker-compose.yml`):
-- Konteyner: `parkzone_postgres`
-- Port: `5432`
-- Veritabanı: `parkzone`
-- Kullanıcı: `postgres`
+**Canlı sunucu (`https://parkzone.keremdemirgun.com.tr` + otomatik SSL):**
+DNS ayarlarından `parkzone.keremdemirgun.com.tr` için sunucu IP'nize **A kaydı** açtıktan sonra `prod` profilini başlatın:
+```bash
+cd backend
+docker compose --profile prod up --build -d
+```
+Caddy (`backend/Caddyfile`) `80`/`443` portları üzerinden otomatik Let's Encrypt SSL sertifikası alır ve `https://parkzone.keremdemirgun.com.tr` trafiğini `backend:3000` konteynerine yönlendirir; PostgreSQL (`postgres:5432`) yalnızca iç Docker ağı ve `127.0.0.1` üzerinden erişilebilir kalır.
 
-### 2. Backend Kurulumu
+### 2. Backend Yerel Kurulum (Docker'sız Node.js)
 
 ```bash
 cd backend
@@ -125,8 +129,8 @@ flutter pub get
 flutter run
 ```
 
-- Android emülatörde varsayılan API adresi otomatik olarak `http://10.0.2.2:3000`, diğer platformlarda `http://localhost:3000` olarak ayarlanır (`lib/services/api_config.dart`).
-- Farklı bir sunucu adresi kullanmak için `--dart-define=API_BASE_URL=http://<SUNUCU_IP>:3000` parametresiyle çalıştırabilirsiniz.
+- Mobil uygulama varsayılan olarak `https://parkzone.keremdemirgun.com.tr` adresine bağlanır (`lib/services/api_config.dart`).
+- Yerel backend ile test etmek için `--dart-define=API_BASE_URL=http://10.0.2.2:3000` (Android emülatör) veya `http://localhost:3000` parametresiyle çalıştırabilirsiniz.
 
 ---
 

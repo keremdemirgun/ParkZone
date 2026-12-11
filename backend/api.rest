@@ -1,4 +1,5 @@
-@baseUrl = http://localhost:3000/api
+@baseUrl = https://parkzone.keremdemirgun.com.tr/api
+# @baseUrl = http://localhost:3000/api
 @token = your_jwt_token_here
 
 ### Health Check

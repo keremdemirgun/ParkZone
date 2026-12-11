@@ -4,15 +4,15 @@ services:
     container_name: parkzone_postgres
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: keremali
-      POSTGRES_DB: parkzone
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-keremali}
+      POSTGRES_DB: ${DB_NAME:-parkzone}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d parkzone"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-parkzone}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -26,14 +26,32 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      DATABASE_URL: postgresql://postgres:keremali@postgres:5432/parkzone
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-keremali}@postgres:5432/${DB_NAME:-parkzone}
       JWT_SECRET: ${JWT_SECRET:-parkzone_dev_jwt_secret_change_in_production}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://parkzone.keremdemirgun.com.tr,http://localhost:3000}
     ports:
       - "3000:3000"
     depends_on:
       postgres:
         condition: service_healthy
 
+  caddy:
+    image: caddy:2-alpine
+    container_name: parkzone_caddy
+    restart: always
+    profiles: ["prod"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+
 volumes:
   postgres_data:
+  caddy_data:
+  caddy_config:
