@@ -29,7 +29,7 @@ services:
       DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-keremali}@postgres:5432/${DB_NAME:-parkzone}
       JWT_SECRET: ${JWT_SECRET:-parkzone_dev_jwt_secret_change_in_production}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
-      CORS_ORIGIN: ${CORS_ORIGIN:-https://parkzone.keremdemirgun.com.tr,http://localhost:3000}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://keremdemirgun.online,http://localhost:3000}
     ports:
       - "3000:3000"
     depends_on:

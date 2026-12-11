@@ -1,4 +1,4 @@
-@baseUrl = https://parkzone.keremdemirgun.com.tr/api
+@baseUrl = https://keremdemirgun.online/api
 # @baseUrl = http://localhost:3000/api
 @token = your_jwt_token_here
 

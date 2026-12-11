@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 class ApiConfig {
   static const String _envBaseUrl = String.fromEnvironment('API_BASE_URL');
-  static const String productionBaseUrl = 'https://parkzone.keremdemirgun.com.tr';
+  static const String productionBaseUrl = 'https://keremdemirgun.online';
 
   static String get defaultBaseUrl {
     if (_envBaseUrl.trim().isNotEmpty) {

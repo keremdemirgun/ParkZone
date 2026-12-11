@@ -92,13 +92,13 @@ cd backend
 docker compose up --build -d
 ```
 
-**Canlı sunucu (`https://parkzone.keremdemirgun.com.tr` + otomatik SSL):**
-DNS ayarlarından `parkzone.keremdemirgun.com.tr` için sunucu IP'nize **A kaydı** açtıktan sonra `prod` profilini başlatın:
+**Canlı sunucu (`https://keremdemirgun.online` + otomatik SSL):**
+DNS ayarlarından `keremdemirgun.online` için sunucu IP'nize **A kaydı** açtıktan sonra `prod` profilini başlatın:
 ```bash
 cd backend
 docker compose --profile prod up --build -d
 ```
-Caddy (`backend/Caddyfile`) `80`/`443` portları üzerinden otomatik Let's Encrypt SSL sertifikası alır ve `https://parkzone.keremdemirgun.com.tr` trafiğini `backend:3000` konteynerine yönlendirir; PostgreSQL (`postgres:5432`) yalnızca iç Docker ağı ve `127.0.0.1` üzerinden erişilebilir kalır.
+Caddy (`backend/Caddyfile`) `80`/`443` portları üzerinden otomatik Let's Encrypt SSL sertifikası alır ve `https://keremdemirgun.online` trafiğini `backend:3000` konteynerine yönlendirir; PostgreSQL (`postgres:5432`) yalnızca iç Docker ağı ve `127.0.0.1` üzerinden erişilebilir kalır.
 
 ### 2. Backend Yerel Kurulum (Docker'sız Node.js)
 
@@ -129,7 +129,7 @@ flutter pub get
 flutter run
 ```
 
-- Mobil uygulama varsayılan olarak `https://parkzone.keremdemirgun.com.tr` adresine bağlanır (`lib/services/api_config.dart`).
+- Mobil uygulama varsayılan olarak `https://keremdemirgun.online` adresine bağlanır (`lib/services/api_config.dart`).
 - Yerel backend ile test etmek için `--dart-define=API_BASE_URL=http://10.0.2.2:3000` (Android emülatör) veya `http://localhost:3000` parametresiyle çalıştırabilirsiniz.
 
 ---
