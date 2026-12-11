@@ -30,28 +30,17 @@ services:
       JWT_SECRET: ${JWT_SECRET:-parkzone_dev_jwt_secret_change_in_production}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
       CORS_ORIGIN: ${CORS_ORIGIN:-https://keremdemirgun.online,http://localhost:3000}
-    ports:
-      - "3000:3000"
     depends_on:
       postgres:
         condition: service_healthy
 
-  caddy:
-    image: caddy:2-alpine
-    container_name: parkzone_caddy
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: parkzone_cloudflared
     restart: always
-    profiles: ["prod"]
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
     depends_on:
       - backend
 
 volumes:
   postgres_data:
-  caddy_data:
-  caddy_config:

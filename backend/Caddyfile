@@ -1,4 +1,0 @@
-keremdemirgun.online {
-	encode gzip
-	reverse_proxy backend:3000
-}
