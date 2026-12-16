@@ -15,25 +15,25 @@ class WelcomeAuthScreen extends StatelessWidget {
     );
   }
 
-  Widget _socialButton(BuildContext context, bool apple) {
-    return Expanded(
-      child: SizedBox(
-        height: 46,
-        child: OutlinedButton(
-          onPressed: () => _soon(context, apple ? 'Apple' : 'Google'),
-          style: OutlinedButton.styleFrom(
-            backgroundColor: Pz.cardOf(context),
-            foregroundColor: Pz.textOf(context),
-            side: BorderSide(color: Pz.lineOf(context)),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24),
-            ),
-          ),
-          child: SocialLabel(apple: apple),
-        ),
-      ),
-    );
-  }
+  // Widget _socialButton(BuildContext context, bool apple) {
+  //   return Expanded(
+  //     child: SizedBox(
+  //       height: 46,
+  //       child: OutlinedButton(
+  //         onPressed: () => _soon(context, apple ? 'Apple' : 'Google'),
+  //         style: OutlinedButton.styleFrom(
+  //           backgroundColor: Pz.cardOf(context),
+  //           foregroundColor: Pz.textOf(context),
+  //           side: BorderSide(color: Pz.lineOf(context)),
+  //           shape: RoundedRectangleBorder(
+  //             borderRadius: BorderRadius.circular(24),
+  //           ),
+  //         ),
+  //         child: SocialLabel(apple: apple),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +141,7 @@ class WelcomeAuthScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Hoşgeldin',
+                        'Hoş geldiniz!',
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.w800,
@@ -171,39 +171,39 @@ class WelcomeAuthScreen extends StatelessWidget {
                         outline: true,
                         onTap: () => pzPush(context, const RegisterScreen()),
                       ),
-                      const SizedBox(height: 18),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Divider(
-                              color: Pz.lineOf(context),
-                              thickness: 1,
-                            ),
-                          ),
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 14.0),
-                            child: Text(
-                              'veya',
-                              style: TextStyle(fontSize: 12.5, color: sub),
-                            ),
-                          ),
-                          Expanded(
-                            child: Divider(
-                              color: Pz.lineOf(context),
-                              thickness: 1,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          _socialButton(context, true),
-                          const SizedBox(width: 12),
-                          _socialButton(context, false),
-                        ],
-                      ),
+                      // const SizedBox(height: 18),
+                      // Row(
+                      //   children: [
+                      //     Expanded(
+                      //       child: Divider(
+                      //         color: Pz.lineOf(context),
+                      //         thickness: 1,
+                      //       ),
+                      //     ),
+                      //     Padding(
+                      //       padding:
+                      //           const EdgeInsets.symmetric(horizontal: 14.0),
+                      //       child: Text(
+                      //         'veya',
+                      //         style: TextStyle(fontSize: 12.5, color: sub),
+                      //       ),
+                      //     ),
+                      //     Expanded(
+                      //       child: Divider(
+                      //         color: Pz.lineOf(context),
+                      //         thickness: 1,
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
+                      // const SizedBox(height: 16),
+                      // Row(
+                      //   children: [
+                      //     _socialButton(context, true),
+                      //     const SizedBox(width: 12),
+                      //     _socialButton(context, false),
+                      //   ],
+                      // ),
                       const SizedBox(height: 20),
                       Center(
                         child: RichText(

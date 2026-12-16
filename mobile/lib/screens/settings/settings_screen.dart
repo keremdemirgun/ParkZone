@@ -534,10 +534,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ],
                           ),
                         ),
-                        TextButton(
-                          onPressed: _editApiUrl,
-                          child: const Text('Değiştir'),
-                        ),
+                        // TextButton(
+                        //   onPressed: _editApiUrl,
+                        //   child: const Text('Değiştir'),
+                        // ),
                       ],
                     ),
                     const SizedBox(height: 8),

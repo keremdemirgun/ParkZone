@@ -61,8 +61,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return PzPage(
-      title: 'Tekrar hoşgeldin',
-      sub: 'Kullanıcı adını ya da e-posta adresini ve şifreni gir, kaldığın yerden devam et.',
+      title: 'Tekrar hoş geldiniz',
+      sub:
+          'Kullanıcı adını ya da e-posta adresini ve şifreni gir, kaldığın yerden devam et.',
       onBack: () => Navigator.pop(context),
       children: [
         if (_error != null) PzStatusBanner(message: _error!),
@@ -74,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 label: 'Kullanıcı adı veya e-posta',
                 icon: Icons.person_outline,
                 controller: _identifierCtrl,
-                hint: 'kerem_parkzone ya da ornek@mail.com',
+                hint: 'keremdemirgun ya da ornek@mail.com',
                 keyboard: TextInputType.emailAddress,
                 validator: (v) => (v ?? '').trim().isEmpty
                     ? 'Kullanıcı adı veya e-posta zorunludur.'

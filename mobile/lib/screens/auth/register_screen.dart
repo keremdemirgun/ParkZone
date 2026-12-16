@@ -49,7 +49,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _openKvkk() async {
     final ok = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => const LegalScreen(kind: LegalKind.kvkk)),
+      MaterialPageRoute(
+          builder: (_) => const LegalScreen(kind: LegalKind.kvkk)),
     );
     if (!mounted) return;
     setState(() {
@@ -106,8 +107,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return PzPage(
-      title: 'Hesabını oluştur',
-      sub: 'Birkaç bilgi yeterli. Plakan sayesinde biri aracının önünü kapatırsa sana kimliğin gizli kalarak saniyeler içinde ulaşabilir.',
+      title: 'Hesap Oluştur',
+      sub:
+          'Birkaç bilgi yeterli. Plakan sayesinde biri aracının önünü kapatırsa sana kimliğin gizli kalarak saniyeler içinde ulaşabilir.',
       onBack: () => Navigator.pop(context),
       children: [
         if (_error != null) PzStatusBanner(message: _error!),
@@ -147,7 +149,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 label: 'Kullanıcı adı',
                 icon: Icons.alternate_email,
                 controller: _usernameCtrl,
-                hint: 'kerem_parkzone',
+                hint: 'keremdemirgun',
                 validator: PzValidators.validateUsername,
               ),
               PzField(
