@@ -109,19 +109,6 @@ class AuthApi {
     );
   }
 
-  Future<AuthResult> googleLogin(String idToken) async {
-    final json = await _client.post(
-      '/api/auth/google',
-      body: {'idToken': idToken},
-    );
-    return AuthResult(
-      message: (json['message'] ?? 'Giriş başarılı.').toString(),
-      token: (json['token'] ?? '').toString(),
-      user: UserModel.fromJson(
-        (json['user'] as Map<String, dynamic>?) ?? const {},
-      ),
-    );
-  }
 
   Future<ProfileResult> me() async {
     final json = await _client.get('/api/auth/me');

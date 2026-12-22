@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../core/theme/pz_theme.dart';
 import '../../core/widgets/parkzone_logo.dart';
 import '../../core/widgets/pz_widgets.dart';
-import 'google_button.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 
@@ -146,8 +145,6 @@ class WelcomeAuthScreen extends StatelessWidget {
                         outline: true,
                         onTap: () => pzPush(context, const RegisterScreen()),
                       ),
-                      const SizedBox(height: 12),
-                      const GoogleButton(),
                       const SizedBox(height: 20),
                       Center(
                         child: RichText(
