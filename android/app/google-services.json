@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "136792639982",
+    "project_id": "parkzone-3df59",
+    "storage_bucket": "parkzone-3df59.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:136792639982:android:5622fcd9aff324a284a6ff",
+        "android_client_info": {
+          "package_name": "com.parkzone.parkzone"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "136792639982-am9qv86b74mckcv8t2e4lh3vt0ll91nf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.parkzone.parkzone",
+            "certificate_hash": "36760a94f85839e466428cf43b3d668b9801bbb3"
+          }
+        },
+        {
+          "client_id": "136792639982-3p77sqh26r4i9qbcpn0akp0qf8og1pm9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAI4AuYWVmi7Pp5mgVCaRawn1vlRAeMu_4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "136792639982-3p77sqh26r4i9qbcpn0akp0qf8og1pm9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
