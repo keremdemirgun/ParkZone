@@ -18,11 +18,6 @@ router.get("/health", async (req, res, next) => {
   }
 });
 
-router.get("/test", (req, res) => {
-  res.json({
-    message: "Welcome to the API! This is a test endpoint.",
-  });
-});
 
 router.use("/auth", authRoutes);
 router.use("/vehicles", vehicleRoutes);
